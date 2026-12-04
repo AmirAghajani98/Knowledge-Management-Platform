@@ -1,0 +1,180 @@
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens — "Kasra Knowledge"                                   */
+/* Palette rationale: an archival ink-blue + warm manuscript gold,     */
+/* evoking a library ledger rather than a generic SaaS dashboard.      */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Ink (primary) — deep archival blue */
+  --color-ink-50: #eef2f7;
+  --color-ink-100: #d7e0eb;
+  --color-ink-200: #b0c1d7;
+  --color-ink-300: #839fbd;
+  --color-ink-400: #5779a0;
+  --color-ink-500: #395c82;
+  --color-ink-600: #294769;
+  --color-ink-700: #1f3a5f;
+  --color-ink-800: #182d49;
+  --color-ink-900: #101f34;
+  --color-ink-950: #0a1523;
+
+  /* Gold (accent) — warm manuscript gold, used sparingly */
+  --color-gold-50: #fbf5e9;
+  --color-gold-100: #f4e5c2;
+  --color-gold-200: #eaca8c;
+  --color-gold-300: #ddac5c;
+  --color-gold-400: #c89b4a;
+  --color-gold-500: #b3853a;
+  --color-gold-600: #93692c;
+  --color-gold-700: #745023;
+
+  /* Neutral paper */
+  --color-paper-0: #ffffff;
+  --color-paper-50: #faf9f7;
+  --color-paper-100: #f3f1ed;
+  --color-paper-200: #e7e4dd;
+  --color-paper-300: #d3cec3;
+  --color-paper-400: #a9a296;
+  --color-paper-500: #837c70;
+  --color-paper-600: #615c53;
+  --color-paper-700: #453f39;
+  --color-paper-800: #2c2823;
+  --color-paper-900: #1a1712;
+
+  /* Semantic */
+  --color-success-500: #2e7d5b;
+  --color-success-100: #e1f2ea;
+  --color-warning-500: #c08a2e;
+  --color-warning-100: #faf0dd;
+  --color-danger-500: #c24a42;
+  --color-danger-100: #fbe8e6;
+  --color-info-500: #3568a8;
+  --color-info-100: #e6eef7;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-soft:
+    0 1px 2px rgba(16, 31, 52, 0.04), 0 4px 16px rgba(16, 31, 52, 0.06);
+  --shadow-soft-lg:
+    0 2px 4px rgba(16, 31, 52, 0.05), 0 12px 32px rgba(16, 31, 52, 0.09);
+  --shadow-soft-dark:
+    0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+:root {
+  --background: var(--color-paper-50);
+  --foreground: var(--color-ink-950);
+  --card: var(--color-paper-0);
+  --card-foreground: var(--color-ink-950);
+  --muted: var(--color-paper-100);
+  --muted-foreground: var(--color-paper-600);
+  --border: var(--color-paper-200);
+  --primary: var(--color-ink-700);
+  --primary-foreground: #ffffff;
+  --accent: var(--color-gold-400);
+  --accent-foreground: var(--color-ink-950);
+  --ring: var(--color-ink-400);
+  --sidebar: #ffffff;
+  --sidebar-border: var(--color-paper-200);
+  --shadow-elev: var(--shadow-soft);
+}
+
+.dark {
+  --background: #0b0e14;
+  --foreground: #e9ebef;
+  --card: #121620;
+  --card-foreground: #e9ebef;
+  --muted: #171c27;
+  --muted-foreground: #8b93a3;
+  --border: #232a38;
+  --primary: var(--color-ink-300);
+  --primary-foreground: var(--color-ink-950);
+  --accent: var(--color-gold-300);
+  --accent-foreground: var(--color-ink-950);
+  --ring: var(--color-ink-300);
+  --sidebar: #0e1219;
+  --sidebar-border: #1d2330;
+  --shadow-elev: var(--shadow-soft-dark);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  direction: rtl;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold-200);
+  color: var(--color-ink-950);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-paper-300);
+  border-radius: 999px;
+  border: 2px solid var(--background);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #2a3140;
+}
+
+/* Focus ring — keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Signature motif: interconnected knowledge nodes, used sparingly
+   as a background watermark on hero/empty-state surfaces. */
+.kasra-graph-motif {
+  background-image: radial-gradient(
+    var(--color-paper-300) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at top left, black, transparent 70%);
+}
+.dark .kasra-graph-motif {
+  background-image: radial-gradient(#232a38 1px, transparent 1px);
+}
+
+.tabular-fa {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1;
+}
