@@ -20,7 +20,7 @@ export function AvatarFallback({ className, ...props }: React.ComponentPropsWith
   return (
     <AvatarPrimitive.Fallback
       className={cn(
-        "flex size-full items-center justify-center rounded-full bg-[var(--color-ink-100)] text-xs font-semibold text-[var(--color-ink-700)]",
+        "flex size-full items-center justify-center rounded-full bg-[var(--color-ink-100)] text-xs font-semibold text-[var(--color-ink-700)] dark:bg-[#1a283d] dark:text-[#93b4db]",
         className
       )}
       {...props}

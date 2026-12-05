@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AppClientRuntime } from "@/components/layout/app-client-runtime";
 
 export const metadata: Metadata = {
   title: {
@@ -8,6 +9,11 @@ export const metadata: Metadata = {
   },
   description:
     "کسرا دانش، مرجع واحد دانش سازمان شما — گردآوری، سازمان‌دهی، جست‌وجو و بازاشتراک‌گذاری دانش در یک پلتفرم یکپارچه.",
+  openGraph: {
+    title: "کسرا دانش | پلتفرم مدیریت دانش سازمانی",
+    description:
+      "مرجع واحد دانش سازمان شما — گردآوری، سازمان‌دهی، جست‌وجو و بازاشتراک‌گذاری دانش.",
+  },
 };
 
 export default function RootLayout({
@@ -15,7 +21,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased">
+        {children}
+        <AppClientRuntime />
+      </body>
     </html>
   );
 }

@@ -1,10 +1,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------ */
 /* Design tokens — "Kasra Knowledge"                                   */
-/* Palette rationale: an archival ink-blue + warm manuscript gold,     */
-/* evoking a library ledger rather than a generic SaaS dashboard.      */
+/* Archival ink-blue + warm manuscript gold + crisp warm paper         */
 /* ------------------------------------------------------------------ */
 @theme {
   --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
@@ -49,7 +49,7 @@
   /* Semantic */
   --color-success-500: #2e7d5b;
   --color-success-100: #e1f2ea;
-  --color-warning-500: #c08a2e;
+  --color-warning-500: #b87d1e;
   --color-warning-100: #faf0dd;
   --color-danger-500: #c24a42;
   --color-danger-100: #fbe8e6;
@@ -57,16 +57,16 @@
   --color-info-100: #e6eef7;
 
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
 
   --shadow-soft:
-    0 1px 2px rgba(16, 31, 52, 0.04), 0 4px 16px rgba(16, 31, 52, 0.06);
+    0 1px 2px rgba(16, 31, 52, 0.04), 0 4px 14px rgba(16, 31, 52, 0.05);
   --shadow-soft-lg:
-    0 2px 4px rgba(16, 31, 52, 0.05), 0 12px 32px rgba(16, 31, 52, 0.09);
+    0 2px 6px rgba(16, 31, 52, 0.06), 0 12px 28px rgba(16, 31, 52, 0.09);
   --shadow-soft-dark:
-    0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 20px rgba(0, 0, 0, 0.35);
+    0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
 :root {
@@ -89,19 +89,19 @@
 
 .dark {
   --background: #0b0e14;
-  --foreground: #e9ebef;
-  --card: #121620;
-  --card-foreground: #e9ebef;
-  --muted: #171c27;
-  --muted-foreground: #8b93a3;
-  --border: #232a38;
-  --primary: var(--color-ink-300);
-  --primary-foreground: var(--color-ink-950);
+  --foreground: #ebedf2;
+  --card: #121722;
+  --card-foreground: #ebedf2;
+  --muted: #181e2c;
+  --muted-foreground: #949dae;
+  --border: #232b3b;
+  --primary: #5f87b5;
+  --primary-foreground: #09111d;
   --accent: var(--color-gold-300);
-  --accent-foreground: var(--color-ink-950);
-  --ring: var(--color-ink-300);
-  --sidebar: #0e1219;
-  --sidebar-border: #1d2330;
+  --accent-foreground: #0a1523;
+  --ring: #7ea3cc;
+  --sidebar: #0e131c;
+  --sidebar-border: #1e2534;
   --shadow-elev: var(--shadow-soft-dark);
 }
 
@@ -121,6 +121,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.dark body {
+  letter-spacing: 0.005em;
+}
+
 ::selection {
   background: var(--color-gold-200);
   color: var(--color-ink-950);
@@ -128,8 +132,8 @@ body {
 
 /* Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -137,10 +141,12 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--color-paper-300);
   border-radius: 999px;
-  border: 2px solid var(--background);
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #2a3140;
+  background: #2b3344;
+  background-clip: content-box;
 }
 
 /* Focus ring — keyboard accessibility */
@@ -160,21 +166,33 @@ body {
   }
 }
 
-/* Signature motif: interconnected knowledge nodes, used sparingly
-   as a background watermark on hero/empty-state surfaces. */
-.kasra-graph-motif {
+/* Archival dot-grid overlay (apply ONLY to empty pointer-events-none background divs) */
+.kasra-dot-grid {
   background-image: radial-gradient(
     var(--color-paper-300) 1px,
     transparent 1px
   );
   background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse at top left, black, transparent 70%);
+  mask-image: radial-gradient(ellipse at top left, black 20%, transparent 78%);
 }
-.dark .kasra-graph-motif {
-  background-image: radial-gradient(#232a38 1px, transparent 1px);
+.dark .kasra-dot-grid {
+  background-image: radial-gradient(rgba(148, 157, 174, 0.25) 1px, transparent 1px);
+}
+.kasra-dot-grid-light {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.16) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at top right, black 15%, transparent 75%);
 }
 
+/* Tabular numerals preserving Persian glyph metrics */
 .tabular-fa {
-  font-family: var(--font-mono);
-  font-feature-settings: "tnum" 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+}
+
+.text-balance {
+  text-wrap: balance;
 }
