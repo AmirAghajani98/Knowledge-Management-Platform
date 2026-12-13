@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { Fragment } from "react";
+import { motion } from "motion/react";
 
 export interface Crumb {
   label: string;
@@ -8,9 +12,15 @@ export interface Crumb {
 }
 
 export function Breadcrumb({ items }: { items: Crumb[] }) {
+  const pathname = usePathname();
+
   return (
-    <nav
+    <motion.nav
+      key={pathname}
       aria-label="مسیر صفحه"
+      initial={{ opacity: 0, x: -6 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       className="flex min-w-0 items-center gap-1.5 text-sm"
     >
       {items.map((item, i) => (
@@ -35,6 +45,6 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
           )}
         </Fragment>
       ))}
-    </nav>
+    </motion.nav>
   );
 }

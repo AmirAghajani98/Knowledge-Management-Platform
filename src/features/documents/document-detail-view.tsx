@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
+import { PageTransition } from "@/components/layout/page-transition";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -118,7 +119,7 @@ export function DocumentDetailView({ docId }: { docId: string }) {
             />
           }
         />
-        <main className="flex-1 p-6">
+        <PageTransition className="p-6">
           <EmptyState
             icon={<FileText size={22} />}
             title="سند مورد نظر یافت نشد"
@@ -129,7 +130,7 @@ export function DocumentDetailView({ docId }: { docId: string }) {
               </Button>
             }
           />
-        </main>
+        </PageTransition>
       </>
     );
   }
@@ -254,7 +255,7 @@ export function DocumentDetailView({ docId }: { docId: string }) {
         }
       />
 
-      <main className="flex flex-1 flex-col gap-6 p-4 sm:p-6 xl:flex-row">
+      <PageTransition className="flex flex-col gap-6 p-4 sm:p-6 xl:flex-row">
         {/* Document Main Column */}
         <div className="min-w-0 flex-1 space-y-5">
           {/* Header */}
@@ -883,7 +884,7 @@ export function DocumentDetailView({ docId }: { docId: string }) {
             </Card>
           )}
         </aside>
-      </main>
+      </PageTransition>
 
       {/* Share Dialog */}
       <Dialog open={shareOpen} onOpenChange={setShareOpen}>

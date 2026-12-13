@@ -22,6 +22,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PageTransition } from "@/components/layout/page-transition";
 import { useKnowledgeStore } from "@/store/knowledge-store";
 import { cn } from "@/lib/utils";
 
@@ -98,7 +99,7 @@ export function SettingsView() {
   };
 
   return (
-    <main className="flex-1 space-y-6 p-4 sm:p-6">
+    <PageTransition className="space-y-6 p-4 sm:p-6">
       <div>
         <h1 className="text-xl font-bold text-[var(--foreground)] sm:text-2xl">
           تنظیمات سامانه و حساب کاربری
@@ -430,7 +431,7 @@ export function SettingsView() {
           </Card>
         </TabsContent>
       </Tabs>
-    </main>
+    </PageTransition>
   );
 }
 

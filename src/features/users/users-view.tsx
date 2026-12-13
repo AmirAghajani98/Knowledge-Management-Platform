@@ -21,6 +21,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { motion } from "motion/react";
+import { PageTransition } from "@/components/layout/page-transition";
 import { SpaceIconBadge } from "@/components/ui/space-icon";
 import { roleLabelsFa, userStatusLabelsFa } from "@/data/mock-data";
 import { useKnowledgeStore } from "@/store/knowledge-store";
@@ -96,7 +98,7 @@ export function UsersView() {
   };
 
   return (
-    <main className="flex-1 space-y-6 p-4 sm:p-6">
+    <PageTransition className="space-y-6 p-4 sm:p-6">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -136,21 +138,33 @@ export function UsersView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-1 rounded-[var(--radius-sm)] bg-[var(--muted)] p-1">
-          {(["ALL", ...assignableRoles] as const).map((r) => (
-            <button
-              key={r}
-              type="button"
-              onClick={() => setRoleFilter(r)}
-              className={cn(
-                "rounded-[6px] px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap",
-                roleFilter === r
-                  ? "bg-[var(--card)] text-[var(--foreground)] shadow-xs"
-                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-              )}
-            >
-              {r === "ALL" ? "همه نقش‌ها" : roleLabelsFa[r]}
-            </button>
-          ))}
+          {(["ALL", ...assignableRoles] as const).map((r) => {
+            const isActive = roleFilter === r;
+            return (
+              <button
+                key={r}
+                type="button"
+                onClick={() => setRoleFilter(r)}
+                className={cn(
+                  "relative rounded-[6px] px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap",
+                  isActive
+                    ? "text-[var(--foreground)]"
+                    : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="users-role-filter-pill"
+                    transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                    className="absolute inset-0 rounded-[6px] bg-[var(--card)] shadow-xs"
+                  />
+                )}
+                <span className="relative z-10">
+                  {r === "ALL" ? "همه نقش‌ها" : roleLabelsFa[r]}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -406,7 +420,7 @@ export function UsersView() {
           </form>
         </DialogContent>
       </Dialog>
-    </main>
+    </PageTransition>
   );
 }
 

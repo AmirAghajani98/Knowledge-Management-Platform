@@ -6,6 +6,7 @@ import { Clock, Trash2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { PageTransition } from "@/components/layout/page-transition";
 import { DocumentRow } from "@/features/documents/document-row";
 import { useKnowledgeStore } from "@/store/knowledge-store";
 import { formatNumberFa, formatRelativeFa } from "@/lib/utils";
@@ -30,7 +31,7 @@ export function RecentView() {
   );
 
   return (
-    <main className="flex-1 space-y-6 p-4 sm:p-6">
+    <PageTransition className="space-y-6 p-4 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-[var(--foreground)] sm:text-2xl">
@@ -84,6 +85,6 @@ export function RecentView() {
           ))}
         </Card>
       )}
-    </main>
+    </PageTransition>
   );
 }

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
+import { PageTransition } from "@/components/layout/page-transition";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
@@ -73,7 +74,7 @@ export function SpaceDetailView({ spaceId }: { spaceId: string }) {
             />
           }
         />
-        <main className="flex-1 p-6">
+        <PageTransition className="p-6">
           <EmptyState
             icon={<FolderOpen size={22} />}
             title="این فضای دانش یافت نشد"
@@ -84,7 +85,7 @@ export function SpaceDetailView({ spaceId }: { spaceId: string }) {
               </Button>
             }
           />
-        </main>
+        </PageTransition>
       </>
     );
   }
@@ -109,7 +110,7 @@ export function SpaceDetailView({ spaceId }: { spaceId: string }) {
         }
       />
 
-      <main className="flex-1 space-y-6 p-4 sm:p-6">
+      <PageTransition className="space-y-6 p-4 sm:p-6">
         {/* Space header */}
         <div className="flex flex-col gap-4 border-b border-[var(--border)] pb-6 md:flex-row md:items-start md:justify-between">
           <div className="flex items-start gap-4">
@@ -272,7 +273,7 @@ export function SpaceDetailView({ spaceId }: { spaceId: string }) {
             />
           </TabsContent>
         </Tabs>
-      </main>
+      </PageTransition>
     </>
   );
 }

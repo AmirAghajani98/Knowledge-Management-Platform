@@ -26,6 +26,8 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { motion } from "motion/react";
+import { PageTransition } from "@/components/layout/page-transition";
 import { StatCard } from "@/features/dashboard/stat-card";
 import { DocumentStatusLabel } from "@/components/ui/status-indicator";
 import { useKnowledgeStore } from "@/store/knowledge-store";
@@ -85,7 +87,7 @@ export function AnalyticsView() {
   };
 
   return (
-    <main className="flex-1 space-y-6 p-4 sm:p-6">
+    <PageTransition className="space-y-6 p-4 sm:p-6">
       {/* Header & Range selector */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -105,21 +107,31 @@ export function AnalyticsView() {
                 { value: 6, label: "۶ ماه اخیر" },
                 { value: 8, label: "امسال" },
               ] as const
-            ).map((opt) => (
-              <button
-                key={opt.value}
-                type="button"
-                onClick={() => setRange(opt.value)}
-                className={cn(
-                  "rounded-[6px] px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap",
-                  range === opt.value
-                    ? "bg-[var(--card)] text-[var(--foreground)] shadow-xs"
-                    : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-                )}
-              >
-                {opt.label}
-              </button>
-            ))}
+            ).map((opt) => {
+              const isActive = range === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setRange(opt.value)}
+                  className={cn(
+                    "relative rounded-[6px] px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap",
+                    isActive
+                      ? "text-[var(--foreground)]"
+                      : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  )}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="analytics-range-pill"
+                      transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                      className="absolute inset-0 rounded-[6px] bg-[var(--card)] shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">{opt.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           <Button
@@ -434,6 +446,6 @@ export function AnalyticsView() {
           </div>
         </>
       ) : null}
-    </main>
+    </PageTransition>
   );
 }

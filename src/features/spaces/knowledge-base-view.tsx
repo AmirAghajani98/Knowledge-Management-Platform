@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SpaceIconBadge, spaceIconMap } from "@/components/ui/space-icon";
+import { PageTransition } from "@/components/layout/page-transition";
 import { useKnowledgeStore } from "@/store/knowledge-store";
 import { cn, formatNumberFa } from "@/lib/utils";
 import type { KSpace, SpaceIconKey } from "@/types/knowledge";
@@ -104,7 +105,7 @@ export function KnowledgeBaseView() {
   };
 
   return (
-    <main className="flex-1 space-y-6 p-4 sm:p-6">
+    <PageTransition className="space-y-6 p-4 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-[var(--foreground)] sm:text-2xl">
@@ -308,6 +309,6 @@ export function KnowledgeBaseView() {
           </form>
         </DialogContent>
       </Dialog>
-    </main>
+    </PageTransition>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AppClientRuntime } from "@/components/layout/app-client-runtime";
+import { MotionProvider } from "@/components/layout/motion-provider";
 
 export const metadata: Metadata = {
   title: {
@@ -22,8 +23,10 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body className="min-h-screen antialiased">
-        {children}
-        <AppClientRuntime />
+        <MotionProvider>
+          {children}
+          <AppClientRuntime />
+        </MotionProvider>
       </body>
     </html>
   );

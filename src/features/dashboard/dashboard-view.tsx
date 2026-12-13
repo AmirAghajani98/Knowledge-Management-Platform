@@ -30,6 +30,8 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { motion } from "motion/react";
+import { PageTransition } from "@/components/layout/page-transition";
 import { SpaceIconBadge } from "@/components/ui/space-icon";
 import { StatCard } from "@/features/dashboard/stat-card";
 import { ActivityFeed } from "@/features/dashboard/activity-feed";
@@ -115,7 +117,7 @@ export function DashboardView() {
   );
 
   return (
-    <main className="flex-1 space-y-6 p-4 sm:p-6">
+    <PageTransition className="space-y-6 p-4 sm:p-6">
       {bootstrapError && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--color-danger-500)]/30 bg-[var(--color-danger-100)]/70 px-4 py-3 text-sm text-[var(--color-danger-500)] dark:bg-[#2f1817]/60">
           <span>خطا در دریافت داده‌های تازه از سرور: {bootstrapError}</span>
@@ -218,21 +220,35 @@ export function DashboardView() {
                     { key: "IN_REVIEW", label: "بازبینی" },
                     { key: "DRAFT", label: "پیش‌نویس" },
                   ] as const
-                ).map((tab) => (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => setDocFilter(tab.key)}
-                    className={cn(
-                      "rounded-[6px] px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap",
-                      docFilter === tab.key
-                        ? "bg-[var(--card)] text-[var(--foreground)] shadow-xs"
-                        : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-                    )}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+                ).map((tab) => {
+                  const isActive = docFilter === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      onClick={() => setDocFilter(tab.key)}
+                      className={cn(
+                        "relative rounded-[6px] px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap",
+                        isActive
+                          ? "text-[var(--foreground)]"
+                          : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                      )}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="dashboard-doc-filter-pill"
+                          transition={{
+                            type: "spring",
+                            stiffness: 460,
+                            damping: 34,
+                          }}
+                          className="absolute inset-0 rounded-[6px] bg-[var(--card)] shadow-xs"
+                        />
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </CardHeader>
 
@@ -386,6 +402,6 @@ export function DashboardView() {
           <ActivityFeed limit={8} />
         </div>
       </div>
-    </main>
+    </PageTransition>
   );
 }
